@@ -45,6 +45,23 @@ npm run build
 
 这将在 `build` 目录下生成静态文件。
 
+### 使用 Docker 构建镜像
+
+项目根目录提供了 `Dockerfile` 以及辅助脚本 `scripts/build-docker-image.sh`，可以快速构建供部署使用的 Docker 镜像：
+
+```bash
+# 在项目根目录下执行
+./scripts/build-docker-image.sh your-name/baidupcs-web latest
+```
+
+构建完成后即可运行镜像：
+
+```bash
+docker run --rm -p 3000:80 your-name/baidupcs-web:latest
+```
+
+容器内部使用 Nginx 提供构建后的静态资源，后端 API 服务仍需通过网络访问原有的 11663 端口。
+
 ### 2. 在 OpenWrt 上安装配置 Nginx
 
 #### 2.1 安装 Nginx
